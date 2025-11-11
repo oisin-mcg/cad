@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h2">Meals</h1>
+  <%= link_to "New meal", new_meal_path, class: "btn btn-primary btn-sm" %>
+</div>
+
+<%= form_with url: meals_path, method: :get, class: "card card-body mb-3", local: true do %>
+  <div class="row g-2 align-items-end">
+    <div class="col-sm-4 col-md-3">
+      <label class="form-label">Search name</label>
+      <%= text_field_tag :q, @q, class: "form-control", placeholder: "e.g. Chicken wrap" %>
+    </div>
+
+    <div class="col-sm-3 col-md-2">
+      <label class="form-label">From date</label>
+      <%= date_field_tag :from, @from, class: "form-control" %>
+    </div>
+
+    <div class="col-sm-3 col-md-2">
+      <label class="form-label">To date</label>
+      <%= date_field_tag :to, @to, class: "form-control" %>
+    </div>
+
+    <div class="col-sm-3 col-md-2">
+      <label class="form-label">Min calories</label>
+      <%= number_field_tag :min_cals, @min_cals, class: "form-control", min: 0 %>
+    </div>
+
+    <div class="col-sm-12 col-md-3 d-flex gap-2">
+      <%= submit_tag "Filter", class: "btn btn-outline-primary" %>
+      <%= link_to "Reset", meals_path, class: "btn btn-outline-secondary" %>
+    </div>
+  </div>
+<% end %>
+
+<table class="table table-sm align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Name</th>
+      <th class="text-end">Calories</th>
+      <th class="text-end">Protein</th>
+      <th class="text-end">Carbs</th>
+      <th class="text-end">Fat</th>
+      <th>Date</th>
+      <th class="text-end">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @meals.each do |meal| %>
+      <tr>
+        <td><%= meal.name %></td>
+        <td class="text-end"><%= meal.calories %></td>
+        <td class="text-end"><%= meal.protein %></td>
+        <td class="text-end"><%= meal.carbs %></td>
+        <td class="text-end"><%= meal.fat %></td>
+        <td><%= meal.date %></td>
+        <td class="text-end">
+          <%= link_to "Show", meal, class: "btn btn-sm btn-outline-secondary" %>
+          <%= link_to "Edit", edit_meal_path(meal), class: "btn btn-sm btn-outline-primary" %>
+          <%= link_to "Delete", meal, data: { turbo_method: :delete, turbo_confirm: "Delete this meal?" }, class: "btn btn-sm btn-outline-danger" %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%# --- simple pager (same numbers as controller) --- %>
+<% total_pages = (@total.to_f / @per_page).ceil %>
+<nav aria-label="Meals pagination">
+  <ul class="pagination pagination-sm">
+    <li class="page-item <%= 'disabled' if @page <= 1 %>">
+      <%= link_to "Prev", meals_path(request.query_parameters.merge(page: @page - 1)), class: "page-link" %>
+    </li>
+    <li class="page-item disabled">
+      <span class="page-link">
+        Page <%= @page %> / <%= [total_pages, 1].max %>
+      </span>
+    </li>
+    <li class="page-item <%= 'disabled' if @page >= total_pages %>">
+      <%= link_to "Next", meals_path(request.query_parameters.merge(page: @page + 1)), class: "page-link" %>
+    </li>
+  </ul>
+</nav>

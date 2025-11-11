@@ -1,0 +1,37 @@
+<%= form_with(model: workout, local: true, class: "card p-3 shadow-sm") do |form| %>
+  <% if workout.errors.any? %>
+    <div class="alert alert-danger">
+      <h5><%= pluralize(workout.errors.count, "error") %> prevented saving:</h5>
+      <ul class="mb-0">
+        <% workout.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", placeholder: "e.g. Push Day" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :duration, "Duration (min)", class: "form-label" %>
+    <%= form.number_field :duration, class: "form-control", min: 1, step: 1 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :calories, "Calories burned", class: "form-label" %>
+    <%= form.number_field :calories, class: "form-control", min: 0, step: 10 %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :date, class: "form-label" %>
+    <%= form.date_field :date, class: "form-control" %>
+  </div>
+
+  <div class="d-flex justify-content-between">
+    <%= form.submit class: "btn btn-primary" %>
+    <%= link_to "Back", workouts_path, class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

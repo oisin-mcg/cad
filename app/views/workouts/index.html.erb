@@ -1,0 +1,78 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="mb-0">Workouts</h1>
+  <%= link_to "New workout", new_workout_path, class: "btn btn-primary" %>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <%= form_with url: workouts_path, method: :get, local: true, class: "row g-2" do |f| %>
+      <div class="col-sm-4 col-md-3">
+        <%= label_tag :q, "Search name", class: "form-label" %>
+        <%= text_field_tag :q, @q, class: "form-control", placeholder: "e.g. Push Day" %>
+      </div>
+      <div class="col-sm-4 col-md-2">
+        <%= label_tag :from, "From date", class: "form-label" %>
+        <%= date_field_tag :from, @from, class: "form-control" %>
+      </div>
+      <div class="col-sm-4 col-md-2">
+        <%= label_tag :to, "To date", class: "form-label" %>
+        <%= date_field_tag :to, @to, class: "form-control" %>
+      </div>
+      <div class="col-sm-4 col-md-2">
+        <%= label_tag :min_cals, "Min calories", class: "form-label" %>
+        <%= number_field_tag :min_cals, @min_cals, class: "form-control", min: 0, step: 10 %>
+      </div>
+      <div class="col-sm-4 col-md-3 d-flex align-items-end gap-2">
+        <%= submit_tag "Filter", class: "btn btn-outline-primary" %>
+        <%= link_to "Reset", workouts_path, class: "btn btn-outline-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<% if @workouts.any? %>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th class="text-end">Duration (min)</th>
+          <th class="text-end">Calories</th>
+          <th>Date</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @workouts.each do |w| %>
+          <tr>
+            <td class="fw-semibold"><%= w.name %></td>
+            <td class="text-end"><%= w.duration %></td>
+            <td class="text-end"><%= w.calories %></td>
+            <td><%= w.date.to_s(:long) rescue w.date %></td>
+            <td class="text-end">
+              <%= link_to "Show", w, class: "btn btn-sm btn-outline-secondary" %>
+              <%= link_to "Edit", edit_workout_path(w), class: "btn btn-sm btn-outline-primary" %>
+              <%= link_to "Delete", w, data: { turbo_method: :delete, turbo_confirm: "Delete this workout?" }, class: "btn btn-sm btn-outline-danger" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%# pager %>
+  <% last_page = (@total.to_f / @per_page).ceil %>
+  <nav aria-label="Pagination">
+    <ul class="pagination justify-content-center">
+      <li class="page-item <%= 'disabled' if @page <= 1 %>">
+        <%= link_to "Prev", url_for(params.permit!.to_h.merge(page: [@page - 1, 1].max)), class: "page-link" %>
+      </li>
+      <li class="page-item disabled"><span class="page-link">Page <%= @page %> / <%= last_page %></span></li>
+      <li class="page-item <%= 'disabled' if @page >= last_page %>">
+        <%= link_to "Next", url_for(params.permit!.to_h.merge(page: [@page + 1, last_page].min)), class: "page-link" %>
+      </li>
+    </ul>
+  </nav>
+<% else %>
+  <div class="alert alert-warning">No workouts found. Try adjusting your filter.</div>
+<% end %>

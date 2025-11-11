@@ -1,0 +1,80 @@
+<h1 class="mb-3">Daily Dashboard</h1>
+
+<div class="mb-3">
+  <%= form_with url: root_path, method: :get, class: "row g-2 align-items-end" do |f| %>
+    <div class="col-auto">
+      <label class="form-label">Date</label>
+      <%= date_field_tag :date, @date, class: "form-control" %>
+    </div>
+    <div class="col-auto">
+      <%= submit_tag "Go", class: "btn btn-primary" %>
+      <%= link_to "Today", root_path, class: "btn btn-outline-secondary ms-1" %>
+    </div>
+  <% end %>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">Totals for <%= @date %></div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Workout calories:</strong> <%= @totals[:workout_calories] %></p>
+        <p class="mb-1"><strong>Meal calories:</strong> <%= @totals[:meals_calories] %></p>
+        <hr>
+        <p class="mb-1"><strong>Protein:</strong> <%= @totals[:protein] %> g</p>
+        <p class="mb-1"><strong>Carbs:</strong> <%= @totals[:carbs] %> g</p>
+        <p class="mb-1"><strong>Fat:</strong> <%= @totals[:fat] %> g</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-8">
+    <div class="row">
+      <div class="col">
+        <h5>Workouts</h5>
+        <%= link_to "New workout", new_workout_path(date: @date), class: "btn btn-sm btn-success mb-2" %>
+        <table class="table table-sm table-striped">
+          <thead><tr><th>Name</th><th>Duration</th><th>Calories</th><th></th></tr></thead>
+          <tbody>
+            <% @workouts.each do |w| %>
+              <tr>
+                <td><%= w.name %></td>
+                <td><%= w.duration %> min</td>
+                <td><%= w.calories %></td>
+                <td class="text-nowrap">
+                  <%= link_to "Show", w, class: "btn btn-outline-primary btn-sm" %>
+                  <%= link_to "Edit", edit_workout_path(w), class: "btn btn-outline-secondary btn-sm ms-1" %>
+                  <%= link_to "Del", w, data: { turbo_method: :delete, turbo_confirm: "Delete?" }, class: "btn btn-outline-danger btn-sm ms-1" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="col">
+        <h5>Meals</h5>
+        <%= link_to "New meal", new_meal_path(date: @date), class: "btn btn-sm btn-success mb-2" %>
+        <table class="table table-sm table-striped">
+          <thead><tr><th>Name</th><th>Cal</th><th>P</th><th>C</th><th>F</th><th></th></tr></thead>
+          <tbody>
+            <% @meals.each do |m| %>
+              <tr>
+                <td><%= m.name %></td>
+                <td><%= m.calories %></td>
+                <td><%= m.protein %></td>
+                <td><%= m.carbs %></td>
+                <td><%= m.fat %></td>
+                <td class="text-nowrap">
+                  <%= link_to "Show", m, class: "btn btn-outline-primary btn-sm" %>
+                  <%= link_to "Edit", edit_meal_path(m), class: "btn btn-outline-secondary btn-sm ms-1" %>
+                  <%= link_to "Del", m, data: { turbo_method: :delete, turbo_confirm: "Delete?" }, class: "btn btn-outline-danger btn-sm ms-1" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
