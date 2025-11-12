@@ -1,24 +1,17 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Final goal: Workout Application that stores indidual user workouts, diet plans and personal stats like weight height etc and calculates BMI FFMi ETC
 
-Things you may want to cover:
+Completed:
+Crud functionality
+Deployment
+Basic front end design with bootstrap
+Installed libraries
+Postgre installation
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+To be completed:
+Final pages design
+Crud flow (UX) + (Indiviual User login)
+CI/CD
+Testing
+Library integration
